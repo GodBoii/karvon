@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ t("nav.visits") }}</h2>
+<form method="get" action="/visits" role="search">
+  <input type="hidden" name="lang" value="{{ lang }}">
+  <input type="search" name="q" value="{{ q }}" placeholder="{{ t('dash.search') }}"
+         aria-label="{{ t('dash.search') }}" autocomplete="off">
+  <button type="submit">{{ t("dash.search_button") }}</button>
+</form>
+{% if visits %}
+<div class="overflow-auto">
+<table>
+  <thead>
+    <tr>
+      <th>{{ t("visit.plate") }}</th><th>{{ t("visit.driver") }}</th>
+      <th>{{ t("visit.status") }}</th><th>{{ t("visit.arrived") }}</th>
+      <th>{{ t("visits.exited_at") }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for v in visits %}
+    <tr>
+      <td><a href="/visits/{{ v.id }}">{{ v.vehicle.plate_number }}</a></td>
+      <td>{{ v.driver.full_name }}</td>
+      <td><span class="badge {{ v.status.value }}">{{ t("status." ~ v.status.value) }}</span></td>
+      <td>{{ local(v.arrived_at) }}</td>
+      <td>{{ local(v.exited_at) if v.exited_at else "—" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p>{{ t("visits.empty") }}.{% if q %} <a href="/visits?lang={{ lang }}">{{ t("dash.show_all") }}</a>{% endif %}</p>
+{% endif %}
+{% if page > 1 or has_next %}
+<nav aria-label="{{ t('nav.visits') }}">
+  {% if page > 1 %}<a rel="prev" href="/visits?{{ {'q': q, 'lang': lang, 'page': page - 1}|urlencode }}">{{ t("visits.prev") }}</a>{% endif %}
+  {% if has_next %}<a rel="next" href="/visits?{{ {'q': q, 'lang': lang, 'page': page + 1}|urlencode }}">{{ t("visits.next") }}</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

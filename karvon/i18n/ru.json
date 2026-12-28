@@ -1,6 +1,11 @@
 {
   "_name": "Русский",
   "nav.dashboard": "Сводка",
+  "nav.visits": "История визитов",
+  "visits.exited_at": "Время выезда",
+  "visits.empty": "Визиты не найдены",
+  "visits.prev": "Назад",
+  "visits.next": "Далее",
   "nav.gate_in": "Въезд",
   "nav.yard": "Стоянка",
   "nav.stock": "Склад",

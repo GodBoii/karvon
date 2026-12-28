@@ -1,6 +1,11 @@
 {
   "_name": "Türkçe",
   "nav.dashboard": "Genel bakış",
+  "nav.visits": "Ziyaret geçmişi",
+  "visits.exited_at": "Çıkış zamanı",
+  "visits.empty": "Ziyaret bulunamadı",
+  "visits.prev": "Önceki",
+  "visits.next": "Sonraki",
   "nav.gate_in": "Araç girişi",
   "nav.yard": "Saha",
   "nav.stock": "Depo",

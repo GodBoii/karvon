@@ -54,6 +54,7 @@
     <ul>
       {% if user %}
       <li><a href="/">{{ t("nav.dashboard") }}</a></li>
+      <li><a href="/visits">{{ t("nav.visits") }}</a></li>
       {% if can("gate") %}<li><a href="/gate">{{ t("nav.gate_in") }}</a></li>{% endif %}
       <li><a href="/yard">{{ t("nav.yard") }}</a></li>
       <li><a href="/stock">{{ t("nav.stock") }}</a></li>

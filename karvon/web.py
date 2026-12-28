@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Annotated
 from urllib.parse import quote, urlencode
 
-from fastapi import APIRouter, Depends, Form, Request
+from fastapi import APIRouter, Depends, Form, Query, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import select
@@ -135,6 +135,27 @@ def dashboard(request: Request, db: DB, q: str = ""):
         "dashboard.html",
         counts=services.dashboard_counts(db),
         visits=services.list_visits(db, on_site_only=True, plate=q),
+        q=q.strip(),
+    )
+
+
+VISITS_PER_PAGE = 50
+
+
+@pages.get("/visits", response_class=HTMLResponse)
+def visit_history(
+    request: Request, db: DB, q: str = "", page: Annotated[int, Query(ge=1, le=2**31 - 1)] = 1
+):
+    # One extra row distinguishes a full final page from one with another page.
+    visits = services.list_visits(
+        db, plate=q, offset=(page - 1) * VISITS_PER_PAGE, limit=VISITS_PER_PAGE + 1
+    )
+    return render(
+        request,
+        "visits.html",
+        visits=visits[:VISITS_PER_PAGE],
+        page=page,
+        has_next=len(visits) > VISITS_PER_PAGE,
         q=q.strip(),
     )
 

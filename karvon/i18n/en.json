@@ -1,6 +1,11 @@
 {
   "_name": "English",
   "nav.dashboard": "Dashboard",
+  "nav.visits": "Visit history",
+  "visits.exited_at": "Exited at",
+  "visits.empty": "No visits found",
+  "visits.prev": "Previous",
+  "visits.next": "Next",
   "nav.gate_in": "Gate in",
   "nav.yard": "Yard",
   "nav.stock": "Warehouse",

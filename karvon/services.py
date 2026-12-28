@@ -14,7 +14,7 @@ from datetime import datetime, time, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
 from sqlalchemy import func, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from karvon.models import (
     AuditEvent,
@@ -479,7 +479,12 @@ def pay_visit(session: Session, visit_id: int) -> Visit:
 
 
 def list_visits(
-    session: Session, *, on_site_only: bool = False, plate: str | None = None
+    session: Session,
+    *,
+    on_site_only: bool = False,
+    plate: str | None = None,
+    limit: int | None = None,
+    offset: int = 0,
 ) -> list[Visit]:
     """Newest first. `plate` matches any part of the plate number, ignoring case."""
     stmt = select(Visit).order_by(Visit.id.desc())
@@ -489,6 +494,11 @@ def list_visits(
     if plate:
         # plates are stored upper-case; autoescape keeps % and _ literal
         stmt = stmt.join(Visit.vehicle).where(Vehicle.plate_number.contains(plate, autoescape=True))
+    if limit is not None:
+        # The history table renders these for each row. Fetch them per page, not per truck.
+        stmt = stmt.limit(limit).options(selectinload(Visit.vehicle), selectinload(Visit.driver))
+    if offset:
+        stmt = stmt.offset(offset)
     return list(session.scalars(stmt))
 
 
